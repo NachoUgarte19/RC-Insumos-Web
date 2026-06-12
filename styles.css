@@ -1,0 +1,1100 @@
+/* =========================================
+   VARIABLES Y BASE
+   ========================================= */
+:root {
+  --bg-primary: #fafafa;
+  --bg-secondary: #ede8e0;
+  --text-primary: #503200;
+  --text-secondary: #4f4c47;
+  --accent: #a9a098;
+  --primary-color: #503200;
+  --success-color: #00b894;
+  --brand-brown: #6b420f;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Montserrat", sans-serif;
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Bitter", serif;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* =========================================
+   NAVEGACIÓN
+   ========================================= */
+.navbar {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.navbar.scrolled {
+  background-color: rgba(255, 255, 255, 0.98) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+.navbar-brand {
+  font-family: "Bitter", serif;
+  font-size: 1.8rem;
+  color: var(--primary-color) !important;
+  transition: transform 0.3s ease;
+}
+
+.navbar-toggler {
+  border: none;
+  background: transparent !important;
+}
+
+.navbar.scrolled .navbar-brand img {
+  transform: scale(0.9);
+}
+
+.nav-link {
+  color: var(--text-primary) !important;
+  font-weight: 500;
+  transition: color 0.3s ease;
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background-color: var(--brand-brown);
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.nav-link:hover::after {
+  width: 80%;
+}
+
+.nav-link:hover {
+  color: var(--brand-brown) !important;
+}
+
+/* Link activo en el menú (gestionado por JS vía ScrollSpy) */
+.navbar-nav .nav-link.active {
+  color: var(--brand-brown) !important;
+  font-weight: 700;
+  border-bottom: 2px solid var(--brand-brown);
+}
+
+/* =========================================
+   HERO
+   ========================================= */
+.hero-section {
+  background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+  padding-top: 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-parallax {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="%23503200" opacity="0.05"/><circle cx="80" cy="40" r="3" fill="%23503200" opacity="0.03"/><circle cx="40" cy="80" r="2" fill="%23503200" opacity="0.04"/></svg>');
+  background-size: 100px 100px;
+  animation: parallaxFloat 20s ease-in-out infinite;
+}
+
+@keyframes parallaxFloat {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  50%       { transform: translateY(-20px) translateX(10px); }
+}
+
+.hero-section h1 {
+  font-size: 3.5rem;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+}
+
+.hero-section .lead {
+  font-size: 1.3rem;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+}
+
+.hero-grande {
+  min-height: 70vh;
+}
+
+.hero-image {
+  animation: heroFloat 6s ease-in-out infinite;
+}
+
+@keyframes heroFloat {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-15px); }
+}
+
+/* =========================================
+   ESTADÍSTICAS
+   ========================================= */
+.stats-section {
+  background: linear-gradient(135deg, var(--primary-color) 0%, #3d2600 100%);
+  color: white;
+}
+
+.stat-item {
+  padding: 1rem;
+}
+
+.stat-number {
+  font-family: "Bitter", serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  display: inline;
+}
+
+.stat-plus {
+  font-family: "Bitter", serif;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0;
+  opacity: 0.9;
+}
+
+/* =========================================
+   SHOWCASE (hero) — hotspots (si se usan)
+   ========================================= */
+.product-showcase {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  max-width: 550px;
+  margin: auto;
+}
+
+.hotspot {
+  position: absolute;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.hotspot-dot {
+  width: 22px;
+  height: 22px;
+  background-color: #5c4033;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, background-color 0.3s ease;
+  animation: hotspot-pulse 2s infinite;
+}
+
+.hotspot-label {
+  position: absolute;
+  background: white;
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #333;
+  text-align: left;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  min-width: 180px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  pointer-events: none;
+}
+
+.hotspot-label strong { display: block; color: #5c4033; margin-bottom: 2px; }
+.hotspot-label small  { color: #777; font-size: 0.85rem; }
+
+.label-left   { right: 35px; top: 50%; transform: translateY(-50%) translateX(-15px); }
+.label-right  { left: 35px;  top: 50%; transform: translateY(-50%) translateX(15px); }
+.label-bottom { left: 50%; top: 35px; transform: translateX(-50%) translateY(15px); text-align: center; }
+
+.hotspot:hover .hotspot-label {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) translateX(0);
+  pointer-events: auto;
+}
+
+.hotspot:hover .hotspot-dot {
+  transform: scale(1.15);
+  background-color: #3d2b22;
+  animation: none;
+}
+
+@keyframes hotspot-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(92, 64, 51, 0.6); }
+  70%  { box-shadow: 0 0 0 12px rgba(92, 64, 51, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(92, 64, 51, 0); }
+}
+
+/* =========================================
+   BOTONES
+   ========================================= */
+.btn-primary {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: white;
+  font-weight: 500;
+  padding: 12px 30px;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn-primary:hover::before { left: 100%; }
+
+.btn-primary:hover {
+  background-color: var(--text-secondary);
+  border-color: var(--text-secondary);
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(80, 50, 0, 0.35);
+}
+
+.btn-success {
+  background-color: var(--success-color);
+  border-color: var(--success-color);
+  font-weight: 500;
+  padding: 12px 30px;
+  border-radius: 50px;
+}
+
+.btn-outline-primary {
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+  font-weight: 500;
+  padding: 10px 25px;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(80, 50, 0, 0.25);
+}
+
+.btn-remera {
+  background-color: #4d330c !important;
+  border-color: #4d330c !important;
+  border-radius: 50px;
+}
+
+/* =========================================
+   SECCIONES — TÍTULOS
+   ========================================= */
+.section-title {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background-color: var(--primary-color);
+  margin: 20px auto;
+}
+
+/* =========================================
+   CARDS DE VALORES (¿Quiénes somos?)
+   ========================================= */
+.value-card {
+  padding: 2rem;
+  border-radius: 15px;
+  background: white;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  height: 100%;
+  border: 1px solid transparent;
+}
+
+.value-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(80, 50, 0, 0.15);
+  border-color: rgba(80, 50, 0, 0.1);
+}
+
+.value-card i { color: var(--primary-color); }
+
+.value-icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--bg-secondary) 0%, #e0d6c8 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.value-icon i {
+  font-size: 1.8rem;
+  color: var(--primary-color);
+}
+
+.value-card:hover .value-icon {
+  transform: scale(1.1) rotate(5deg);
+  background: linear-gradient(135deg, var(--primary-color) 0%, #7a5a2a 100%);
+}
+
+.value-card:hover .value-icon i { color: white; }
+
+/* =========================================
+   IMÁGENES DE SECCIÓN "¿QUIÉNES SOMOS?"
+   ========================================= */
+.qs-img {
+  cursor: pointer;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  max-width: 200px;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.qs-img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* =========================================
+   CATÁLOGO — CARDS DE PRODUCTOS
+   ========================================= */
+.product-card {
+  border: none;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.product-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 20px 50px rgba(80, 50, 0, 0.2);
+}
+
+/* CORRECCIÓN: se eliminó la regla duplicada ".product-card .card-img-top { height: 250px }"
+   que luego era sobreescrita por "height: auto". Ahora se define una sola vez con auto
+   y el aspect-ratio del .image-container controla las proporciones. */
+.product-card .card-img-top {
+  height: auto;
+}
+
+/* Contenedor de imagen con proporción cuadrada */
+.image-container {
+  position: relative;
+  overflow: hidden;
+  background-color: #f5f5f5;
+  aspect-ratio: 1;
+  border-radius: 12px 12px 0 0;
+}
+
+.product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  cursor: pointer;
+  transition: transform 0.5s ease;
+}
+
+.product-image:hover { transform: scale(1.1); }
+
+.zoom-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: rgba(80, 50, 0, 0.8);
+  color: white;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.image-container:hover .zoom-badge {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+/* Productos adicionales ocultos */
+.producto-adicional {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+/* Botón "Ver más" */
+#verMasBtn {
+  position: relative;
+  overflow: hidden;
+}
+
+#verMasBtn::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+#verMasBtn:hover::after {
+  width: 300px;
+  height: 300px;
+}
+
+/* =========================================
+   SECCIÓN REMERAS
+   ========================================= */
+
+/* CORRECCIÓN: se unificaron los tres bloques de estilos de #remeras que estaban
+   dispersos y se contradecían entre sí. image-container y product-image
+   se sobreescriben solo dentro de #remeras para no afectar el catálogo. */
+
+#remeras {
+  background: linear-gradient(135deg, #ede8e0 0%, #fafafa 100%);
+}
+
+#remeras .section-title {
+  color: #503200;
+}
+
+/* Tarjeta contenedora */
+#remeras .feature-card {
+  overflow: hidden;
+  border-radius: 20px !important;
+  border: none;
+  background: #fff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Columna de imagen */
+.image-col {
+  overflow: hidden;
+}
+
+/* image-container dentro de #remeras: sin aspect-ratio cuadrado */
+#remeras .image-container {
+  position: relative;
+  overflow: hidden;
+  background-color: #f5f5f5;
+  aspect-ratio: unset;
+  min-height: 280px;
+  height: auto;
+  border-radius: 0;
+}
+
+/* Ribbon "¡NUEVO!" */
+.new-badge-ribbon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100px;
+  height: 100px;
+  z-index: 10;
+  overflow: hidden;
+}
+
+/* CORRECCIÓN: se eliminó el transform duplicado. Solo queda la versión correcta. */
+.new-badge-ribbon span {
+  position: absolute;
+  display: block;
+  width: 150px;
+  padding: 8px 0;
+  background-color: #d32f2f;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  text-align: center;
+  text-transform: uppercase;
+  top: 15px;
+  left: -40px;
+  transform: rotate(-45deg);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Carrusel — flechas personalizadas */
+.custom-carousel-icon {
+  width: 35px;
+  height: 35px;
+  background-color: rgba(80, 50, 0, 0.7);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 0.9rem;
+  transition: background 0.3s;
+}
+
+.custom-carousel-icon:hover { background-color: rgba(80, 50, 0, 0.9); }
+
+#remerasCarousel .carousel-control-prev { left: 20px;  width: auto; }
+#remerasCarousel .carousel-control-next { right: 20px; width: auto; }
+
+#remerasCarousel .carousel-indicators [data-bs-target] {
+  width: 30px;
+  height: 3px;
+  border-radius: 2px;
+  background-color: #fff;
+  opacity: 0.6;
+  border: none;
+}
+
+#remerasCarousel .carousel-indicators .active { opacity: 1; }
+
+.product-image-carousel {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  background-color: #f8f8f8;
+}
+
+/* Columna de texto */
+#remeras .text-col {
+  padding: 1.5rem;
+  text-align: left;
+}
+
+#remeras .section-title-remeras { font-size: 1.75rem; }
+#remeras .description-remeras   { font-size: 1rem; }
+#remeras .features-list li      { font-size: 0.95rem; color: #4a4a4a; }
+
+/* =========================================
+   PROCESO DE PERSONALIZACIÓN
+   ========================================= */
+.process-timeline {
+  position: relative;
+}
+
+.process-timeline::before {
+  content: '';
+  position: absolute;
+  top: 150px;
+  left: 12.5%;
+  width: 75%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary-color), var(--accent), var(--primary-color));
+  z-index: 0;
+  opacity: 0.3;
+}
+
+.process-step {
+  position: relative;
+  padding: 2rem;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.process-step:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(80, 50, 0, 0.15);
+}
+
+.step-number {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 40px;
+  background-color: var(--primary-color);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.2rem;
+  z-index: 1;
+  box-shadow: 0 4px 15px rgba(80, 50, 0, 0.3);
+}
+
+.step-icon-wrapper {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--bg-secondary) 0%, #e0d6c8 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 1rem auto;
+  transition: all 0.3s ease;
+}
+
+.step-icon-wrapper i {
+  font-size: 1.5rem;
+  color: var(--primary-color);
+}
+
+.process-step:hover .step-icon-wrapper {
+  background: linear-gradient(135deg, var(--primary-color) 0%, #7a5a2a 100%);
+  transform: scale(1.1);
+}
+
+.process-step:hover .step-icon-wrapper i { color: white; }
+.process-step i { color: var(--primary-color); }
+
+/* =========================================
+   TESTIMONIOS
+   ========================================= */
+.testimonial-card {
+  background: white;
+  padding: 3rem;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+.testimonial-card::before {
+  content: '"';
+  position: absolute;
+  top: 20px;
+  left: 30px;
+  font-size: 5rem;
+  color: var(--bg-secondary);
+  font-family: Georgia, serif;
+  line-height: 1;
+}
+
+.testimonial-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--bg-secondary) 0%, #e0d6c8 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem;
+  border: 3px solid white;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.testimonial-avatar i {
+  font-size: 2rem;
+  color: var(--primary-color);
+}
+
+.testimonial-stars {
+  margin-bottom: 1rem;
+}
+
+.testimonial-stars i {
+  color: #ffc107;
+  font-size: 1.1rem;
+  margin: 0 2px;
+}
+
+.blockquote {
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--text-secondary);
+  position: relative;
+  z-index: 1;
+}
+
+.blockquote-footer {
+  background-color: transparent !important;
+  border: none;
+  color: var(--text-secondary);
+  padding: 0;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+  width: 5%;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  background-color: var(--primary-color);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+}
+
+/* =========================================
+   CONTACTO Y DUDAS
+   ========================================= */
+.brand-brown { color: var(--brand-brown) !important; }
+
+.brand-divider {
+  width: 60px;
+  border: 2px solid var(--brand-brown);
+  opacity: 1;
+}
+
+.accordion-button:not(.collapsed) {
+  background-color: transparent;
+  color: var(--brand-brown);
+  font-weight: bold;
+  box-shadow: none;
+}
+
+.accordion-button::after {
+  filter: sepia(100%) hue-rotate(330deg) saturate(500%);
+}
+
+.accordion-button:focus {
+  box-shadow: none;
+  border-color: rgba(107, 66, 15, 0.1);
+}
+
+.card.shadow-sm {
+  transition: all 0.3s ease;
+}
+
+.card.shadow-sm:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12) !important;
+}
+
+.btn-whatsapp-contact {
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-whatsapp-contact:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 184, 148, 0.4);
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+.main-footer {
+  background-color: #1a1d20;
+  color: #ffffff;
+}
+
+.footer-brand {
+  color: #ffffff;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+}
+
+.footer-slogan {
+  color: #adb5bd;
+  font-size: 0.95rem;
+  margin-bottom: 0;
+}
+
+.footer-copy {
+  color: #868e96;
+  font-size: 0.85rem;
+}
+
+.footer-social-links a {
+  color: #ffffff;
+  font-size: 1.3rem;
+  margin-left: 15px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.footer-social-links a:hover {
+  color: var(--bg-secondary);
+  transform: translateY(-5px) scale(1.1);
+}
+
+/* =========================================
+   BOTÓN FLOTANTE WHATSAPP
+   ========================================= */
+.whatsapp-float {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  background-color: #25d366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 2rem;
+  box-shadow: 0 5px 25px rgba(37, 211, 102, 0.5);
+  z-index: 999;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.1) translateY(-5px);
+  box-shadow: 0 10px 35px rgba(37, 211, 102, 0.6);
+  color: white;
+}
+
+.whatsapp-float::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: #25d366;
+  animation: whatsappPulse 2s ease-out infinite;
+  z-index: -1;
+}
+
+@keyframes whatsappPulse {
+  0%   { transform: scale(1);   opacity: 0.5; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+.whatsapp-tooltip {
+  position: absolute;
+  right: 75px;
+  background-color: #333;
+  color: white;
+  padding: 8px 15px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  font-family: "Montserrat", sans-serif;
+}
+
+.whatsapp-tooltip::after {
+  content: '';
+  position: absolute;
+  right: -8px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-width: 8px;
+  border-style: solid;
+  border-color: transparent transparent transparent #333;
+}
+
+.whatsapp-float:hover .whatsapp-tooltip {
+  opacity: 1;
+  visibility: visible;
+  right: 70px;
+}
+
+/* =========================================
+   MODAL DE ZOOM
+   ========================================= */
+.zoom-modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(5px);
+}
+
+.zoom-modal.active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeInUp 0.3s ease-out;
+}
+
+.zoom-modal-content {
+  position: relative;
+  max-width: 90vw;
+  max-height: 85vh;
+  background-color: white;
+  padding: 20px;
+  border-radius: 15px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fadeInUp 0.3s ease-out;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
+}
+
+#zoomImage {
+  max-width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  margin-bottom: 15px;
+  border-radius: 10px;
+}
+
+.zoom-image-title {
+  font-size: 1.3rem;
+  color: #503200;
+  font-family: "Bitter", serif;
+  font-weight: 600;
+  text-align: center;
+}
+
+.zoom-close-btn {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  font-size: 2rem;
+  font-weight: bold;
+  color: #503200;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 1001;
+}
+
+.zoom-close-btn:hover {
+  color: #a9a098;
+  transform: rotate(90deg);
+}
+
+/* =========================================
+   ANIMACIONES DE SCROLL
+   ========================================= */
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.animate-on-scroll.animated {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+@media (max-width: 768px) {
+  .hero-section h1       { font-size: 2.5rem; }
+  .section-title         { font-size: 2rem; }
+  .process-step          { margin-bottom: 2rem; }
+  .testimonial-card      { padding: 2rem; }
+  .process-timeline::before { display: none; }
+
+  .zoom-modal-content  { max-width: 95vw; max-height: 80vh; padding: 15px; }
+  #zoomImage           { max-height: 60vh; }
+  .zoom-close-btn      { font-size: 1.5rem; right: 10px; top: 5px; }
+
+  .whatsapp-float { bottom: 20px; right: 20px; width: 55px; height: 55px; font-size: 1.7rem; }
+
+  .stat-number { font-size: 2rem; }
+
+  .footer-social-links a { margin: 0 10px; }
+
+  .product-image-carousel { height: 300px; }
+  #remeras .text-col      { padding: 2rem !important; }
+
+  .qs-img { max-width: 200px; }
+}
+
+@media (min-width: 768px) {
+  #remeras .feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+  }
+
+  #remeras .image-container {
+    min-height: 450px;
+    height: 100%;
+  }
+
+  #remeras .text-col            { padding: 3rem 3rem 3rem 2rem; }
+  #remeras .section-title-remeras { font-size: 2.5rem; }
+  #remeras .description-remeras   { font-size: 1.15rem; }
+  #remeras .features-list li      { font-size: 1.1rem; }
+
+  .qs-img { max-width: 300px; }
+}
+
+@media (min-width: 992px) {
+  .carousel-inner {
+    overflow: hidden !important;
+    border-radius: 12px 0 0 12px;
+  }
+
+  .testimonial-card {
+    margin-bottom: 20px;
+    min-height: 200px;
+  }
+
+  .carousel-item { padding: 10px 0; }
+
+  #remeras .feature-card  { min-height: 500px; }
+
+  .product-image-carousel { height: 100%; }
+
+  /* Fuerza al carrusel de remeras a ocupar todo el alto de su columna */
+  #remeras .image-col,
+  #remerasCarousel,
+  #remerasCarousel .carousel-inner,
+  #remerasCarousel .carousel-item {
+    height: 100%;
+  }
+}
